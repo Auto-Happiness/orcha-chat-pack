@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Orcha Chat Pack — Web Component (HTML / Vue / Angular)</title>
+  </head>
+  <body style="margin: 0; padding: 32px; background: #07050f; color: #f1f5f9; font-family: system-ui, sans-serif;">
+    <div style="max-width: 760px; margin: 0 auto;">
+      <h2 style="margin-top: 0;">&lt;orcha-chat&gt; Universal Web Component Demo</h2>
+      <p style="color: #94a3b8; font-size: 14px;">
+        Drop this exact tag into Vue, Angular, Svelte, Laravel, or plain HTML.
+        Replace <code>YOUR_API_KEY</code> below with a key from Orcha Developers Portal.
+      </p>
+
+      <orcha-chat
+        base-url="http://localhost:3000"
+        api-key="YOUR_API_KEY"
+        theme="dark"
+        title="Orcha SQL Assistant"
+      ></orcha-chat>
+    </div>
+
+    <!-- Built by running `pnpm build` in the repo root -->
+    <script src="../dist/orcha-widget.global.js"></script>
+  </body>
+</html>

@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" width="1200" height="480" role="img" aria-label="@orcha/chat-pack — Embeddable Text-to-SQL SDK">
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.9" fill="#ffffff" fill-opacity="0.06"/>
+    </pattern>
+  </defs>
+
+  <!-- Flat Matte GitHub-Dark Canvas (No Neon Glows or Gradients) -->
+  <rect width="1200" height="480" rx="14" fill="#0d1117"/>
+  <rect width="1200" height="480" rx="14" fill="url(#dots)"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="478.5" rx="13.25" fill="none" stroke="#30363d" stroke-width="1.5"/>
+
+  <!-- Subtle Top Hairline Bar -->
+  <line x1="0" y1="48" x2="1200" y2="48" stroke="#21262d" stroke-width="1"/>
+  <text x="40" y="29" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">orcha / chat-pack</text>
+  <text x="1160" y="29" text-anchor="end" fill="#6e7681" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">v0.1.0  ·  MIT  ·  7.2 KB gzip</text>
+
+  <!-- ================= LEFT COLUMN: CLEAN EDITORIAL TYPOGRAPHY ================= -->
+  <g transform="translate(48, 102)">
+    <!-- Minimal Package Wordmark -->
+    <g>
+      <rect x="0" y="2" width="32" height="32" rx="7" fill="#f0f6fc"/>
+      <rect x="8" y="10" width="16" height="4" rx="1.5" fill="#0d1117"/>
+      <rect x="8" y="17" width="11" height="4" rx="1.5" fill="#0d1117"/>
+      <circle cx="22" cy="19" r="2" fill="#0d1117"/>
+
+      <text x="46" y="28" fill="#f0f6fc" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="30" font-weight="700" letter-spacing="-0.6">@orcha/chat-pack</text>
+    </g>
+
+    <!-- Plain, Direct Value Statement -->
+    <text x="0" y="84" fill="#e6edf3" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="600" letter-spacing="-0.3">
+      Embeddable Text-to-SQL chat
+    </text>
+    <text x="0" y="112" fill="#8b949e" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="500" letter-spacing="-0.3">
+      and live query tables for any frontend.
+    </text>
+
+    <!-- Concise Technical Spec Line -->
+    <text x="0" y="152" fill="#7d8590" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14">
+      Typed client, React components, and a Shadow DOM Web Component
+    </text>
+    <text x="0" y="174" fill="#7d8590" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14">
+      backed by read-only SQL guards and M-Schema grounding.
+    </text>
+
+    <!-- Install Command Box -->
+    <g transform="translate(0, 206)">
+      <rect x="0" y="0" width="376" height="40" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+      <text x="16" y="24.5" fill="#6e7681" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">$</text>
+      <text x="32" y="24.5" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">pnpm add @orcha/chat-pack</text>
+    </g>
+
+    <!-- Restrained Monochrome Target Chips -->
+    <g transform="translate(0, 272)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#8b949e">
+      <rect x="0" y="0" width="64" height="26" rx="5" fill="#161b22" stroke="#30363d"/>
+      <text x="32" y="17" text-anchor="middle" fill="#c9d1d9">React</text>
+
+      <rect x="72" y="0" width="76" height="26" rx="5" fill="#161b22" stroke="#30363d"/>
+      <text x="110" y="17" text-anchor="middle" fill="#c9d1d9">Next.js</text>
+
+      <rect x="156" y="0" width="52" height="26" rx="5" fill="#161b22" stroke="#30363d"/>
+      <text x="182" y="17" text-anchor="middle" fill="#c9d1d9">Vue</text>
+
+      <rect x="216" y="0" width="76" height="26" rx="5" fill="#161b22" stroke="#30363d"/>
+      <text x="254" y="17" text-anchor="middle" fill="#c9d1d9">Angular</text>
+
+      <rect x="300" y="0" width="112" height="26" rx="5" fill="#161b22" stroke="#30363d"/>
+      <text x="356" y="17" text-anchor="middle" fill="#c9d1d9">&lt;orcha-chat&gt;</text>
+    </g>
+  </g>
+
+  <!-- ================= RIGHT COLUMN: REAL CODE + QUERY RESULT SURFACE ================= -->
+  <g transform="translate(556, 82)">
+    <!-- Outer Panel -->
+    <rect x="0" y="0" width="596" height="360" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+
+    <!-- Tabs Bar -->
+    <line x1="0" y1="38" x2="596" y2="38" stroke="#30363d" stroke-width="1"/>
+    <rect x="0" y="0" width="142" height="38" rx="10" fill="#0d1117"/>
+    <rect x="0" y="28" width="142" height="11" fill="#0d1117"/>
+    <line x1="142" y1="0" x2="142" y2="38" stroke="#30363d" stroke-width="1"/>
+    <text x="20" y="23.5" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">QueryPanel.tsx</text>
+    <text x="164" y="23.5" fill="#7d8590" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">output (38 ms)</text>
+
+    <!-- Top Half: Actual Component Snippet -->
+    <rect x="1" y="39" width="594" height="122" fill="#0d1117"/>
+    <g transform="translate(20, 62)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5">
+      <text x="0" y="0"><tspan fill="#6e7681">1  </tspan><tspan fill="#ff7b72">import</tspan><tspan fill="#e6edf3"> { OrchaChat } </tspan><tspan fill="#ff7b72">from</tspan><tspan fill="#a5d6ff"> "@orcha/chat-pack/react"</tspan><tspan fill="#8b949e">;</tspan></text>
+      <text x="0" y="22"><tspan fill="#6e7681">2</tspan></text>
+      <text x="0" y="44"><tspan fill="#6e7681">3  </tspan><tspan fill="#7ee787">&lt;OrchaChat</tspan></text>
+      <text x="0" y="64"><tspan fill="#6e7681">4    </tspan><tspan fill="#79c0ff">endpoint</tspan><tspan fill="#e6edf3">=</tspan><tspan fill="#a5d6ff">"https://api.orcha.local"</tspan><tspan fill="#79c0ff"> apiKey</tspan><tspan fill="#e6edf3">={key}</tspan></text>
+      <text x="0" y="84"><tspan fill="#6e7681">5    </tspan><tspan fill="#79c0ff">connectionId</tspan><tspan fill="#e6edf3">=</tspan><tspan fill="#a5d6ff">"pg_orders"</tspan><tspan fill="#79c0ff"> mode</tspan><tspan fill="#e6edf3">=</tspan><tspan fill="#a5d6ff">"inline"</tspan><tspan fill="#7ee787"> /&gt;</tspan></text>
+    </g>
+
+    <!-- Divider -->
+    <line x1="0" y1="162" x2="596" y2="162" stroke="#30363d" stroke-width="1"/>
+
+    <!-- Bottom Half: Real Grounded SQL + Clean Data Table -->
+    <g transform="translate(20, 184)">
+      <!-- Prompt Line -->
+      <text x="0" y="4" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">&gt; "low stock items under 10 units ordered by stock"</text>
+
+      <!-- Read-only SQL Strip -->
+      <rect x="0" y="16" width="556" height="28" rx="6" fill="#0d1117" stroke="#21262d"/>
+      <text x="12" y="34" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.8"><tspan fill="#79c0ff">SELECT</tspan><tspan fill="#c9d1d9"> sku, name, stock, unit_price </tspan><tspan fill="#79c0ff">FROM</tspan><tspan fill="#c9d1d9"> products </tspan><tspan fill="#79c0ff">WHERE</tspan><tspan fill="#c9d1d9"> stock &lt; 10 </tspan><tspan fill="#79c0ff">ORDER BY</tspan><tspan fill="#c9d1d9"> stock</tspan></text>
+
+      <!-- Crisp Data Table -->
+      <g transform="translate(0, 56)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">
+        <!-- Table Header -->
+        <rect x="0" y="0" width="556" height="26" rx="5" fill="#0d1117"/>
+        <text x="12" y="17" fill="#8b949e" font-weight="600">sku</text>
+        <text x="116" y="17" fill="#8b949e" font-weight="600">name</text>
+        <text x="396" y="17" text-anchor="end" fill="#8b949e" font-weight="600">stock</text>
+        <text x="544" y="17" text-anchor="end" fill="#8b949e" font-weight="600">unit_price</text>
+
+        <!-- Row 1 -->
+        <line x1="0" y1="26" x2="556" y2="26" stroke="#21262d"/>
+        <text x="12" y="45" fill="#7d8590">VP-510</text>
+        <text x="116" y="45" fill="#e6edf3">Viper 5.1 Hi-Capa Match</text>
+        <text x="396" y="45" text-anchor="end" fill="#f0883e" font-weight="600">3</text>
+        <text x="544" y="45" text-anchor="end" fill="#c9d1d9">$10,500</text>
+
+        <!-- Row 2 -->
+        <line x1="0" y1="54" x2="556" y2="54" stroke="#21262d"/>
+        <text x="12" y="73" fill="#7d8590">SR-250</text>
+        <text x="116" y="73" fill="#e6edf3">SR-25 DMR Precision</text>
+        <text x="396" y="73" text-anchor="end" fill="#f0883e" font-weight="600">4</text>
+        <text x="544" y="73" text-anchor="end" fill="#c9d1d9">$24,000</text>
+
+        <!-- Row 3 -->
+        <line x1="0" y1="82" x2="556" y2="82" stroke="#21262d"/>
+        <text x="12" y="101" fill="#7d8590">AK-105</text>
+        <text x="116" y="101" fill="#e6edf3">AK-105 Alpha Zenitco</text>
+        <text x="396" y="101" text-anchor="end" fill="#c9d1d9">7</text>
+        <text x="544" y="101" text-anchor="end" fill="#c9d1d9">$18,200</text>
+      </g>
+    </g>
+  </g>
+</svg>
