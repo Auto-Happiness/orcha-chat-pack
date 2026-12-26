@@ -83,6 +83,26 @@ export class OrchaChatElement extends HTMLElement {
           color: #fff; font-weight: 600; font-size: 13px; cursor: pointer;
         }
         button:disabled { opacity: 0.5; cursor: not-allowed; }
+        .ellipsis { display: inline-flex; align-items: center; gap: 5px; padding: 2px 0; }
+        .ellipsis span {
+          width: 6px; height: 6px; border-radius: 50%; background: #7c3aed;
+          display: inline-block; animation: orcha-ellipsis 1.2s infinite ease-in-out;
+        }
+        .ellipsis span:nth-child(2) { animation-delay: 0.18s; }
+        .ellipsis span:nth-child(3) { animation-delay: 0.36s; }
+        @keyframes orcha-ellipsis {
+          0%, 80%, 100% { transform: translateY(0); opacity: 0.35; }
+          40% { transform: translateY(-4px); opacity: 1; }
+        }
+        .caret {
+          display: inline-block; width: 2px; height: 1em; margin-left: 2px;
+          vertical-align: -0.12em; background: #7c3aed;
+          animation: orcha-caret 0.8s steps(1) infinite;
+        }
+        @keyframes orcha-caret {
+          0%, 49% { opacity: 1; }
+          50%, 100% { opacity: 0; }
+        }
       </style>
       <div class="wrap">
         <div class="hdr">✦ ${title}</div>
@@ -108,10 +128,22 @@ export class OrchaChatElement extends HTMLElement {
       this.inputEl.value = "";
       this.sendBtn.disabled = true;
 
-      const loadingEl = this.appendBubble("bot", "Querying database...");
+      const loadingEl = this.appendBubble("bot", "");
+      loadingEl.style.width = "auto";
+      loadingEl.innerHTML = `<span class="ellipsis" aria-label="Loading response"><span></span><span></span><span></span></span>`;
       try {
         const res = await this.getClient().query(q, { maxRows: 50, execute: true });
-        loadingEl.textContent = res.summary || `Returned ${res.rowCount ?? 0} row(s).`;
+        const rowCount = res.rowCount ?? res.rows?.length ?? 0;
+        loadingEl.style.width = "";
+        const replyText =
+          res.executed !== false && rowCount === 0
+            ? res.summary
+              ? `No matching records found. (${res.summary})`
+              : "No matching records found."
+            : res.summary || `Returned ${rowCount} row(s).`;
+
+        await this.typeText(loadingEl, replyText);
+
         if (res.rows && res.rows.length > 0) {
           const cols = res.columns || Object.keys(res.rows[0]);
           const tblWrap = document.createElement("div");
@@ -148,6 +180,38 @@ export class OrchaChatElement extends HTMLElement {
         this.sendBtn.disabled = false;
         this.messagesEl.scrollTop = this.messagesEl.scrollHeight;
       }
+    });
+  }
+
+  private typeText(el: HTMLDivElement, text: string): Promise<void> {
+    const reducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (reducedMotion || text.length === 0) {
+      el.textContent = text;
+      return Promise.resolve();
+    }
+
+    return new Promise((resolve) => {
+      el.textContent = "";
+      const textNode = document.createTextNode("");
+      const caret = document.createElement("span");
+      caret.className = "caret";
+      el.appendChild(textNode);
+      el.appendChild(caret);
+
+      let idx = 0;
+      const stepSize = Math.max(1, Math.ceil(text.length / 45));
+      const timer = window.setInterval(() => {
+        idx = Math.min(text.length, idx + stepSize);
+        textNode.textContent = text.slice(0, idx);
+        this.messagesEl.scrollTop = this.messagesEl.scrollHeight;
+        if (idx >= text.length) {
+          window.clearInterval(timer);
+          caret.remove();
+          resolve();
+        }
+      }, 18);
     });
   }
 

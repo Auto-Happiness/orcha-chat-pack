@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useMemo, useRef, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { OrchaClient } from "./client";
 import type {
   OrchaClientConfig,
@@ -81,6 +81,85 @@ interface Turn {
   error?: string;
 }
 
+function TypedText({
+  text,
+  animate,
+  accentColor,
+  onDone,
+}: {
+  text: string;
+  animate: boolean;
+  accentColor: string;
+  onDone?: () => void;
+}) {
+  const [visibleCount, setVisibleCount] = useState(() => (animate ? 0 : text.length));
+  const doneRef = useRef(!animate);
+
+  useEffect(() => {
+    if (!animate) {
+      setVisibleCount(text.length);
+      if (!doneRef.current) {
+        doneRef.current = true;
+        onDone?.();
+      }
+      return;
+    }
+
+    const reducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (reducedMotion || text.length === 0) {
+      setVisibleCount(text.length);
+      if (!doneRef.current) {
+        doneRef.current = true;
+        onDone?.();
+      }
+      return;
+    }
+
+    doneRef.current = false;
+    setVisibleCount(0);
+    const stepSize = Math.max(1, Math.ceil(text.length / 45));
+    const timer = window.setInterval(() => {
+      setVisibleCount((prev) => {
+        const next = Math.min(text.length, prev + stepSize);
+        if (next >= text.length) {
+          window.clearInterval(timer);
+          if (!doneRef.current) {
+            doneRef.current = true;
+            onDone?.();
+          }
+        }
+        return next;
+      });
+    }, 18);
+
+    return () => window.clearInterval(timer);
+  }, [text, animate, onDone]);
+
+  const isTyping = animate && visibleCount < text.length;
+
+  return (
+    <span>
+      {text.slice(0, visibleCount)}
+      {isTyping && (
+        <span
+          aria-hidden="true"
+          style={{
+            display: "inline-block",
+            width: 2,
+            height: "1em",
+            marginLeft: 2,
+            verticalAlign: "-0.12em",
+            background: accentColor,
+            animation: "orcha-caret-blink 0.8s steps(1) infinite",
+          }}
+        />
+      )}
+    </span>
+  );
+}
+
 function downloadCsv(columns: string[], rows: Record<string, unknown>[], filename = "orcha-results.csv") {
   const esc = (v: unknown) => {
     if (v == null) return "";
@@ -121,7 +200,17 @@ export function OrchaChat({
   const [turns, setTurns] = useState<Turn[]>([]);
   const [loading, setLoading] = useState(false);
   const [expandedSqlIds, setExpandedSqlIds] = useState<Record<string, boolean>>({});
+  const [typedDoneIds, setTypedDoneIds] = useState<Record<string, boolean>>({});
   const scrollRef = useRef<HTMLDivElement>(null);
+
+  const markTurnTyped = useCallback((id: string) => {
+    setTypedDoneIds((prev) => (prev[id] ? prev : { ...prev, [id]: true }));
+    requestAnimationFrame(() => {
+      if (scrollRef.current) {
+        scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
+      }
+    });
+  }, []);
 
   const isDark = theme === "dark";
   const palette = {
@@ -154,12 +243,14 @@ export function OrchaChat({
 
     try {
       const res = await client.query(q, { maxRows, execute: true });
+      const rowCount = res.rowCount ?? res.rows?.length ?? 0;
       const assistantTurn: Turn = {
         id: `a-${Date.now()}`,
         role: "assistant",
         text:
-          res.summary ||
-          `Returned ${res.rowCount ?? 0} row${res.rowCount === 1 ? "" : "s"}.`,
+          res.executed !== false && rowCount === 0
+            ? "No matching records found."
+            : res.summary || `Returned ${rowCount} row${rowCount === 1 ? "" : "s"}.`,
         response: res,
       };
       setTurns((prev) => [...prev, assistantTurn]);
@@ -196,6 +287,16 @@ export function OrchaChat({
         boxShadow: mode === "floating" ? "0 16px 48px rgba(0,0,0,0.28)" : "0 4px 20px rgba(0,0,0,0.06)",
       }}
     >
+      <style>{`
+        @keyframes orcha-ellipsis-bounce {
+          0%, 80%, 100% { transform: translateY(0); opacity: 0.35; }
+          40% { transform: translateY(-4px); opacity: 1; }
+        }
+        @keyframes orcha-caret-blink {
+          0%, 49% { opacity: 1; }
+          50%, 100% { opacity: 0; }
+        }
+      `}</style>
       {/* Header */}
       <div
         style={{
@@ -305,6 +406,7 @@ export function OrchaChat({
           const cols = turn.response?.columns || (turn.response?.rows?.[0] ? Object.keys(turn.response.rows[0]) : []);
           const rows = turn.response?.rows || [];
           const sqlOpen = !!expandedSqlIds[turn.id];
+          const isTypedDone = isUser || !!turn.error || !!typedDoneIds[turn.id];
 
           return (
             <div
@@ -332,10 +434,70 @@ export function OrchaChat({
                 {turn.error ? (
                   <div style={{ color: "#ef4444", fontWeight: 500 }}>Error: {turn.error}</div>
                 ) : (
-                  <div>{turn.text}</div>
+                  <div>
+                    <div>
+                      {isUser ? (
+                        turn.text
+                      ) : (
+                        <TypedText
+                          text={turn.text}
+                          animate={!typedDoneIds[turn.id]}
+                          accentColor={palette.accent}
+                          onDone={() => markTurnTyped(turn.id)}
+                        />
+                      )}
+                    </div>
+                    {isTypedDone &&
+                      turn.response &&
+                      turn.response.executed !== false &&
+                      rows.length === 0 &&
+                      turn.response.summary && (
+                        <div style={{ fontSize: 11, color: palette.muted, marginTop: 4 }}>
+                          {turn.response.summary}
+                        </div>
+                      )}
+                  </div>
                 )}
 
-                {turn.response && rows.length > 0 && (
+                {isTypedDone && turn.response && rows.length === 0 && showSqlToggle && turn.response.sql && (
+                  <div style={{ marginTop: 8 }}>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setExpandedSqlIds((p) => ({ ...p, [turn.id]: !p[turn.id] }))
+                      }
+                      style={{
+                        background: "transparent",
+                        border: `1px solid ${palette.border}`,
+                        color: palette.accent,
+                        borderRadius: 6,
+                        padding: "2px 7px",
+                        fontSize: 11,
+                        cursor: "pointer",
+                      }}
+                    >
+                      {sqlOpen ? "Hide SQL" : "SQL"}
+                    </button>
+                    {sqlOpen && (
+                      <pre
+                        style={{
+                          margin: "6px 0 0",
+                          padding: "8px 10px",
+                          fontSize: 11,
+                          background: palette.bg,
+                          border: `1px solid ${palette.border}`,
+                          borderRadius: 8,
+                          overflowX: "auto",
+                          whiteSpace: "pre-wrap",
+                        }}
+                      >
+                        {turn.response.sql}
+                      </pre>
+                    )}
+                  </div>
+                )}
+
+                {isTypedDone && turn.response && rows.length > 0 && (
                   <div
                     style={{
                       marginTop: 10,
@@ -465,8 +627,33 @@ export function OrchaChat({
         })}
 
         {loading && (
-          <div style={{ fontSize: 12, color: palette.accent, fontStyle: "italic" }}>
-            Querying database...
+          <div
+            aria-label="Loading response"
+            style={{
+              alignSelf: "flex-start",
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 5,
+              padding: "12px 16px",
+              borderRadius: 12,
+              background: palette.surface,
+              border: `1px solid ${palette.border}`,
+            }}
+          >
+            {[0, 1, 2].map((i) => (
+              <span
+                key={i}
+                style={{
+                  width: 6,
+                  height: 6,
+                  borderRadius: "50%",
+                  background: palette.accent,
+                  display: "inline-block",
+                  animation: "orcha-ellipsis-bounce 1.2s infinite ease-in-out",
+                  animationDelay: `${i * 0.18}s`,
+                }}
+              />
+            ))}
           </div>
         )}
       </div>
